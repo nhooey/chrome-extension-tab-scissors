@@ -2,7 +2,7 @@
 // the user's saved settings merged over them key by key. No code past this
 // file holds a default of its own. The extension loads this file after
 // defaults.js, as a background script and on the options page; the tests in
-// test/ load it under Node.
+// tests/unit/ load it under Node.
 
 // In the browser, defaults.js has already defined DEFAULTS as a global.
 const SHIPPED =
@@ -11,7 +11,7 @@ const SHIPPED =
     : require("./defaults.js").DEFAULTS;
 
 // The values each setting allows. Every setting in DEFAULTS is here, and
-// every setting here is in DEFAULTS; test/config.test.js checks both.
+// every setting here is in DEFAULTS; tests/unit/config.test.js checks both.
 const SETTINGS = {
   browser_action: ["tab_scissor_cut", "tab_glue", "tab_glue_all"],
 };

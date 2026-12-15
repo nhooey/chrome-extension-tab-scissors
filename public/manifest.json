@@ -5,11 +5,11 @@
   "version": "1.2",
   "background": {
     "scripts": [
-      "defaults.js",
-      "config.js",
-      "tabLogic.js",
-      "glueTabs.js",
-      "splitTabs.js"
+      "src/defaults.js",
+      "src/config.js",
+      "src/tabLogic.js",
+      "src/background/glueTabs.js",
+      "src/background/splitTabs.js"
     ],
     "persistent": false
   },

@@ -8,9 +8,9 @@ const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
 
-const root = path.join(__dirname, "..");
+const root = path.join(__dirname, "..", "..");
 const manifest = JSON.parse(
-  fs.readFileSync(path.join(root, "manifest.json"), "utf8"),
+  fs.readFileSync(path.join(root, "public", "manifest.json"), "utf8"),
 );
 
 function load({ windows, currentWindowId, selectedTabId, storage = {} }) {
@@ -76,6 +76,24 @@ const window = (id, left, tabIds, extra = {}) => ({
   state: "normal",
   tabs: tabIds.map((tabId) => ({ id: tabId })),
   ...extra,
+});
+
+test("manifest and options.html reference existing scripts and assets", () => {
+  assert.ok(
+    fs.existsSync(
+      path.join(root, "public", manifest.browser_action.default_icon),
+    ),
+  );
+  const optionsPath = path.join(root, "public", manifest.options_page);
+  assert.ok(fs.existsSync(optionsPath));
+  const optionsHtml = fs.readFileSync(optionsPath, "utf8");
+  const scripts = [...optionsHtml.matchAll(/<script\s+src="([^"]+)"/g)].map(
+    (m) => m[1],
+  );
+  assert.ok(scripts.length > 0);
+  for (const script of scripts) {
+    assert.ok(fs.existsSync(path.join(root, script)), `missing ${script}`);
+  }
 });
 
 test("loading sets the toolbar button from the saved action", () => {

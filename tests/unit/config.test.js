@@ -2,8 +2,8 @@ const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
-const { DEFAULTS } = require("../defaults.js");
-const { SETTINGS, loadConfig, saveSetting } = require("../config.js");
+const { DEFAULTS } = require("../../src/defaults.js");
+const { SETTINGS, loadConfig, saveSetting } = require("../../src/config.js");
 
 test("the defaults file sets every setting, and only those", () => {
   assert.deepEqual(Object.keys(DEFAULTS).sort(), Object.keys(SETTINGS).sort());
@@ -17,7 +17,10 @@ test("each default is a value its setting allows", () => {
 
 test("each setting in the defaults file has a comment above it", () => {
   const lines = fs
-    .readFileSync(path.join(__dirname, "..", "defaults.js"), "utf8")
+    .readFileSync(
+      path.join(__dirname, "..", "..", "src", "defaults.js"),
+      "utf8",
+    )
     .split("\n");
   for (const key of Object.keys(DEFAULTS)) {
     const at = lines.findIndex((line) => line.trim().startsWith(`${key}:`));

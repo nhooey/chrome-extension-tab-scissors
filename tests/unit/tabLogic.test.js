@@ -11,8 +11,8 @@ const {
   boundsOf,
   growBounds,
   windowFor,
-} = require("../tabLogic.js");
-const { SETTINGS } = require("../config.js");
+} = require("../../src/tabLogic.js");
+const { SETTINGS } = require("../../src/config.js");
 
 const tabs = (...ids) => ids.map((id) => ({ id }));
 
