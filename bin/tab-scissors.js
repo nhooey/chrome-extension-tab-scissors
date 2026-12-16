@@ -13,15 +13,15 @@ const path = require("node:path");
 const { spawnSync } = require("node:child_process");
 
 const ROOT = path.resolve(__dirname, "..");
-const TEST_DIR = "test";
+const TEST_DIR = "tests/unit";
 const TEST_SUFFIX = ".test.js";
 
 const COMMANDS = {
   test: {
-    summary: "Run the node:test suites in test/",
+    summary: "Run the node:test suites in tests/unit/",
     usage: "tab-scissors test [<suite>...]",
     details: [
-      "Runs every test/*.test.js, or only the named suites. A suite is",
+      "Runs every tests/unit/*.test.js, or only the named suites. A suite is",
       "named by its file's base name (`config`, `tabLogic`) or by a path.",
     ],
   },
@@ -99,7 +99,7 @@ function suiteFile(suite) {
   return path.posix.join(TEST_DIR, suite + TEST_SUFFIX);
 }
 
-// The test files in `names` (a directory listing of test/), sorted.
+// The test files in `names` (a directory listing of tests/unit/), sorted.
 function testFiles(names) {
   return names
     .filter((name) => name.endsWith(TEST_SUFFIX))
@@ -108,7 +108,7 @@ function testFiles(names) {
 }
 
 // The program and arguments a parsed command runs. `listTests` returns the
-// names in test/; it is only called for `test` with no suites.
+// names in tests/unit/; it is only called for `test` with no suites.
 function plan(parsed, listTests) {
   switch (parsed.command) {
     case "test": {

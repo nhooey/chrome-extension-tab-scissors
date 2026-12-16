@@ -8,10 +8,10 @@ const {
   testFiles,
   plan,
   helpText,
-} = require("../bin/tab-scissors.js");
+} = require("../../bin/tab-scissors.js");
 
 const noListing = () => {
-  throw new Error("listed test/ when it shouldn't have");
+  throw new Error("listed tests/unit/ when it shouldn't have");
 };
 
 test("no arguments, -h and --help ask for the top-level help", () => {
@@ -58,26 +58,26 @@ test("the nix commands take pass-through arguments only after --", () => {
 });
 
 test("suiteFile names a suite's file, and keeps a path as it is", () => {
-  assert.equal(suiteFile("config"), "test/config.test.js");
-  assert.equal(suiteFile("test/cli.test.js"), "test/cli.test.js");
+  assert.equal(suiteFile("config"), "tests/unit/config.test.js");
+  assert.equal(suiteFile("tests/unit/cli.test.js"), "tests/unit/cli.test.js");
   assert.equal(suiteFile("other.js"), "other.js");
 });
 
 test("testFiles keeps only *.test.js, sorted", () => {
   assert.deepEqual(testFiles(["b.test.js", "helper.js", "a.test.js"]), [
-    "test/a.test.js",
-    "test/b.test.js",
+    "tests/unit/a.test.js",
+    "tests/unit/b.test.js",
   ]);
 });
 
 test("plan runs node --test over every suite, or the named ones", () => {
   assert.deepEqual(
     plan(parse(["test"]), () => ["x.test.js"]),
-    { program: process.execPath, args: ["--test", "test/x.test.js"] },
+    { program: process.execPath, args: ["--test", "tests/unit/x.test.js"] },
   );
   assert.deepEqual(plan(parse(["test", "config"]), noListing), {
     program: process.execPath,
-    args: ["--test", "test/config.test.js"],
+    args: ["--test", "tests/unit/config.test.js"],
   });
 });
 

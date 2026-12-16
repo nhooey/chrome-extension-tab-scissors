@@ -1,5 +1,5 @@
 // Pure functions behind the split and glue actions: no chrome.* calls and no
-// shared state, so the tests in test/ can run them under Node. The extension
+// shared state, so the tests in tests/unit/ can run them under Node. The extension
 // loads this file as a background script before glueTabs.js and splitTabs.js,
 // which call these functions as globals.
 
